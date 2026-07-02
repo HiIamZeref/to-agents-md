@@ -1,0 +1,33 @@
+{
+  "skill_name": "to-agents-md",
+  "evals": [
+    {
+      "id": 1,
+      "name": "greenfield-with-adr-document",
+      "prompt": "I'm starting a new repo for a data-extraction microservice. Here's my architecture decisions document [attached]. Create the AGENTS.md for the repo.",
+      "expected_output": "Mines the ADR document for engineering principles first, drafts most sections from it, and interviews only the gaps (exact stack versions, test commands, branching model). Presents draft before writing.",
+      "files": ["adr-sample.md"]
+    },
+    {
+      "id": 2,
+      "name": "greenfield-no-context",
+      "prompt": "Create an AGENTS.md for a new project.",
+      "expected_output": "Runs the full interview in thematic blocks (stack, testing, structure, workflow, principles, prohibitions), few questions at a time, challenging vague answers.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "spec-content-rejection",
+      "prompt": "During the interview, the user says: 'Also add to the AGENTS.md that the system will have an invoice upload endpoint that returns extraction status.'",
+      "expected_output": "Politely declines, explains the constitution-vs-spec litmus test (still true after 10 features?), and suggests the content belongs in a per-feature spec instead.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "brownfield-existing-repo",
+      "prompt": "Add an AGENTS.md to this existing repository.",
+      "expected_output": "Reads manifests, CI config, test setup, and directory layout first; generates a baseline draft from inference; interviews only about non-inferable items (principles, prohibitions, coverage expectations).",
+      "files": ["sample-repo/"]
+    }
+  ]
+}
